@@ -168,14 +168,26 @@ class MainTestCase(TestCase):
         )
         self.assertIsInstance(view, JsonResponse)
         self.assertJSONEqual(
-            view.content, {"logged_in": True, "username": "test_admin"}
+            view.content,
+            {
+                "logged_in": True,
+                "username": "test_admin",
+                "is_staff": True,
+                "is_superuser": True,
+            },
         )
 
         # check login status (logged in)
         view = self.client.get(reverse("auth"))
         self.assertIsInstance(view, JsonResponse)
         self.assertJSONEqual(
-            view.content, {"logged_in": True, "username": "test_admin"}
+            view.content,
+            {
+                "logged_in": True,
+                "username": "test_admin",
+                "is_staff": True,
+                "is_superuser": True,
+            },
         )
 
         # logout
